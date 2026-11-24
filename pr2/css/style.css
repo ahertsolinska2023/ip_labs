@@ -1,0 +1,565 @@
+/* Практична робота 2 — верстка макета Home (Landing Page UI Kit).
+   Герцолінська Ангеліна, ТК-41. Значення кольорів, шрифтів і відступів
+   зчитано з панелі Properties у Figma. */
+
+/* ---------- Обнулення стандартних стилів ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Змінні: кольорові стилі з макету ---------- */
+:root {
+  --ink: #2d2d2d; /* колір тексту */
+  --silver: #d8d8d8; /* сірий */
+  --azure: #3366ff; /* синій */
+  --sun: #f8d57e; /* жовтий */
+  --lavender: #ece7fb;/* світло-фіолетовий */
+  --ivory: #fcfaf5; /* майже білий */
+  --intro-bg: #f7f5fd;
+  --showreel-bg: #f2faf8;
+  --field-border: #d0d0d0;
+  --corner: 10px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px; /* основний текст 18px, Regular */
+  line-height: 32px;
+  color: var(--ink);
+  background: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.frame {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 100px;
+}
+
+/* ---------- Типографіка ---------- */
+.headline { /* заголовок 80/90, SemiBold */
+  font-size: 80px;
+  line-height: 90px;
+  font-weight: 600;
+}
+
+.lede {
+  opacity: .5;
+}
+
+.lede--faded {
+  opacity: .4;
+}
+
+/* ---------- Кнопки (основна та другорядна дії) ---------- */
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: var(--corner);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 32px;
+  cursor: pointer;
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.pill:hover {
+  filter: brightness(.92);
+  transform: translateY(-2px);
+}
+
+.pill--sun { /* розмір 203×64 */
+  width: 203px;
+  height: 64px;
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.pill--compact {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.pill--azure { /* розмір 153×54 або 116×54 */
+  height: 54px;
+  padding: 0 50px;
+  background: var(--azure);
+  color: #fff;
+}
+
+/* ---------- Верхня панель ---------- */
+.page-top__wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+}
+
+.page-top__links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.page-top__item:hover {
+  color: var(--azure);
+}
+
+/* ---------- Головний екран ---------- */
+.intro {
+  background: var(--intro-bg);
+}
+
+.intro__wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.intro__stack { /* flex-колонка, проміжок 41px */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 41px;
+  width: 466px;
+}
+
+.intro__copy { /* flex-колонка, проміжок 30px */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.intro__copy .headline {
+  max-width: 424px;
+}
+
+.intro__pic {
+  width: 500px;
+  height: 460px;
+  object-fit: cover;
+  border-radius: var(--corner);
+}
+
+/* ---------- Відеоблок ---------- */
+.showreel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+  background: var(--showreel-bg);
+}
+
+.showreel__screen {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 765px;
+  height: 460px;
+  border-radius: var(--corner);
+  overflow: hidden;
+}
+
+.showreel__screen::after { /* градієнтне затемнення #2d2d2d, 90% → 50% */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(45, 45, 45, .9) 0%, rgba(45, 45, 45, .5) 100%);
+}
+
+.showreel__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showreel__play-icon {
+  position: relative;
+  z-index: 1;
+  margin-left: 8px;
+  transform: rotate(90deg); /* у макеті трикутник повернуто на 90° */
+  transition: transform .2s ease;
+}
+
+.showreel__screen:hover .showreel__play-icon {
+  transform: rotate(90deg) scale(1.15);
+}
+
+/* ---------- Логотипи партнерів ---------- */
+.partners {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.partners__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 935px;
+}
+
+/* ---------- Переваги ---------- */
+.perks {
+  display: flex;
+  justify-content: center;
+  padding: 116px 20px;
+}
+
+.perks__row { /* flex-рядок, проміжок 60px */
+  display: flex;
+  gap: 60px;
+}
+
+.perk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 230px;
+  text-align: center;
+}
+
+.perk__title { /* підзаголовок картки 18px, SemiBold */
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.perk__copy {
+  margin-top: 15px;
+  line-height: 24px;
+  opacity: .5;
+}
+
+/* ---------- Відгук клієнта ---------- */
+.testimonial {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  background: var(--lavender);
+}
+
+.testimonial__wrap { /* flex-рядок, проміжок 60px */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+
+.testimonial__pic {
+  width: 353px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.testimonial__quote-box { /* flex-колонка, проміжок 20px */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 418px;
+}
+
+.testimonial__by {
+  margin-top: 20px; /* разом 40px від тексту (gap 20 + 20) */
+  font-style: normal;
+  opacity: .5;
+}
+
+/* ---------- Заклик до дії ---------- */
+.contact-band {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--ivory);
+}
+
+.contact-band__wrap { /* flex-рядок, проміжок 100px */
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+
+.contact-band__stack { /* flex-колонка, проміжок 40px */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 385px;
+}
+
+.contact-band__copy { /* flex-колонка, проміжок 30px */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contact-band__pic {
+  width: 475px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--corner);
+}
+
+/* ---------- Футер ---------- */
+.page-bottom {
+  padding: 70px 80px;
+  line-height: 24px;
+}
+
+.page-bottom__wrap {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1119px;
+}
+
+.page-bottom__left {
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+}
+
+.newsletter { /* flex-колонка, проміжок 12px */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.newsletter__line { /* flex-рядок, проміжок 20px */
+  display: flex;
+  gap: 20px;
+}
+
+.newsletter__field {
+  width: 320px;
+  height: 54px;
+  padding: 0 20px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--corner);
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.newsletter__field::placeholder {
+  color: var(--ink);
+}
+
+.newsletter__field:focus {
+  outline: 2px solid var(--azure);
+  outline-offset: -1px;
+}
+
+.newsletter .pill--azure {
+  width: 116px;
+  padding: 0;
+}
+
+.page-bottom__legal-row { /* flex-рядок, проміжок 30px */
+  display: flex;
+  gap: 30px;
+  margin-top: -42px;
+  font-weight: 600;
+}
+
+.page-bottom__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.page-bottom__sitemap {
+  display: flex;
+  gap: 60px;
+}
+
+.page-bottom__sitemap ul { /* flex-колонка, проміжок 16px */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-bottom__sitemap-title {
+  font-weight: 600;
+}
+
+.page-bottom a:hover {
+  color: var(--azure);
+}
+
+.social-links { /* flex-рядок, проміжок 20px */
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  transition: transform .2s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Адаптивність (мобільний макет 360px) ---------- */
+@media (max-width: 1100px) {
+  .frame {
+    padding: 0 40px;
+  }
+
+  .intro__pic,
+  .contact-band__pic {
+    width: 45%;
+    height: auto;
+  }
+
+  .partners__row {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 50px;
+    padding: 20px;
+  }
+
+  .partners {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .perks__row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-bottom {
+    padding: 50px 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .frame {
+    padding: 0 20px;
+  }
+
+  .page-top__wrap {
+    height: 80px;
+  }
+
+  .page-top__item {
+    display: none;
+  }
+
+  .headline {
+    font-size: 50px;
+    line-height: 60px;
+  }
+
+  .intro__wrap,
+  .contact-band__wrap,
+  .testimonial__wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .intro__wrap {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .intro__stack,
+  .contact-band__stack,
+  .testimonial__quote-box {
+    width: 100%;
+  }
+
+  .intro__pic,
+  .contact-band__pic {
+    width: 100%;
+  }
+
+  .showreel {
+    padding: 40px 20px;
+  }
+
+  .showreel__screen {
+    width: 100%;
+    height: 220px;
+  }
+
+  .perks {
+    padding: 60px 20px;
+  }
+
+  .perks__row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .testimonial__pic {
+    width: 200px;
+    height: 230px;
+  }
+
+  .page-bottom {
+    padding: 40px 20px;
+  }
+
+  .page-bottom__wrap,
+  .page-bottom__left {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .page-bottom__legal-row {
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin-top: 0;
+  }
+
+  .newsletter__line {
+    flex-direction: column;
+  }
+
+  .newsletter__field,
+  .newsletter .pill--azure {
+    width: 100%;
+  }
+
+  .page-bottom__right {
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .page-bottom__sitemap {
+    flex-wrap: wrap;
+    gap: 30px 40px;
+  }
+}

@@ -1,0 +1,172 @@
+:root {
+    --plum: #7b2d8b;
+    --plum-dark: #5c1f69;
+    --lilac: #f6eefa;
+    --line: #dcc6e3;
+    --top-height: 74px;
+}
+
+body {
+    font-family: Tahoma, Verdana, sans-serif;
+    line-height: 1.55;
+    color: #2b2230;
+    margin: 0;
+    padding: 0;
+}
+
+/* Липка шапка сторінки */
+.page-top {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    height: var(--top-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--plum);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(60, 20, 70, 0.25);
+}
+
+.page-top h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+section {
+    padding: 24px 32px;
+}
+
+/* Заголовки секцій "прилипають" під шапкою */
+h2 {
+    position: sticky;
+    top: var(--top-height);
+    z-index: 50;
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    background: var(--lilac);
+    border-left: 6px solid var(--plum);
+    color: var(--plum-dark);
+}
+
+/* ---------- Частина 1: float ---------- */
+.float-pic {
+    float: left;
+    width: 240px;
+    height: 240px;
+    margin: 4px 24px 12px 0;
+    border-radius: 24px;
+}
+
+.body-text {
+    text-align: justify;
+    margin: 0 0 14px;
+}
+
+.stop-float {
+    clear: both;
+}
+
+/* ---------- Частина 2: колонки ---------- */
+.columns-box {
+    column-count: 3;
+    column-width: 14rem;
+    column-gap: 32px;
+    column-rule: 1px dashed var(--line);
+}
+
+.columns-box p {
+    margin: 0 0 14px;
+    break-inside: avoid;
+}
+
+/* ---------- Частина 3: модальне вікно ---------- */
+#open-signup {
+    padding: 12px 26px;
+    font-size: 16px;
+    background-color: var(--plum);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#open-signup:hover {
+    background-color: var(--plum-dark);
+}
+
+#signup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(30, 10, 36, 0.6);
+    z-index: 1000;
+}
+
+#signup-overlay.is-hidden {
+    display: none;
+}
+
+.dialog-box {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 460px;
+    padding: 28px;
+    background: #fff;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dialog-box h3 {
+    margin-top: 0;
+    color: var(--plum-dark);
+}
+
+.dialog-box label {
+    display: block;
+    text-align: left;
+}
+
+.dialog-box input[type="email"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0 18px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.save-btn {
+    padding: 10px 24px;
+    background-color: var(--plum);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: var(--plum-dark);
+}
+
+@media (max-width: 600px) {
+    section {
+        padding: 16px;
+    }
+
+    .float-pic {
+        float: none;
+        margin: 0 auto 12px;
+    }
+}

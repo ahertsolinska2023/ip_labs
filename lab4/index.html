@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета студента — Лабораторна 4</title>
+</head>
+<body>
+    <header>
+        <h1>Анкета студента</h1>
+        <p>Заповніть усі розділи й натисніть «Надіслати анкету».</p>
+    </header>
+
+    <main>
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend>1. Особисті дані</legend>
+
+                <p>
+                    <label for="full-name">Прізвище та ім'я:</label>
+                    <input type="text" id="full-name" name="full_name" placeholder="Наприклад: Герцолінська Ангеліна" required>
+                </p>
+                <p>
+                    <label for="contact-email">Електронна пошта:</label>
+                    <input type="email" id="contact-email" name="email" placeholder="anhelina.hertsolinska@example.com" required>
+                </p>
+                <p>
+                    <label for="user-password">Пароль:</label>
+                    <input type="password" id="user-password" name="password" minlength="8" autocomplete="new-password">
+                </p>
+                <p>
+                    <label for="user-age">Вік (років):</label>
+                    <input type="number" id="user-age" name="age" min="14" max="99" value="20">
+                </p>
+                <p>
+                    <label for="birth-date">Дата народження:</label>
+                    <input type="date" id="birth-date" name="birth_date" value="2006-03-14">
+                </p>
+
+                <p id="gender-caption">Стать:</p>
+                <p role="radiogroup" aria-labelledby="gender-caption">
+                    <label><input type="radio" name="gender" value="female" checked> Жіноча</label>
+                    <label><input type="radio" name="gender" value="male"> Чоловіча</label>
+                    <label><input type="radio" name="gender" value="other"> Інша</label>
+                </p>
+
+                <p id="lang-caption">Володію мовами:</p>
+                <p aria-labelledby="lang-caption">
+                    <label><input type="checkbox" name="languages" value="uk" checked> Українська</label>
+                    <label><input type="checkbox" name="languages" value="en" checked> Англійська</label>
+                    <label><input type="checkbox" name="languages" value="pl"> Польська</label>
+                </p>
+
+                <p>
+                    <label for="home-country">Країна проживання:</label>
+                    <select id="home-country" name="country">
+                        <option value="ua" selected>Україна</option>
+                        <option value="pl">Польща</option>
+                        <option value="de">Німеччина</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Навчання</legend>
+
+                <p>
+                    <label for="fav-subjects">Улюблені предмети (Ctrl + клік для кількох):</label><br>
+                    <select id="fav-subjects" name="subjects" multiple size="4">
+                        <option value="networks">Комп'ютерні мережі</option>
+                        <option value="web" selected>Програмування в Internet</option>
+                        <option value="math">Вища математика</option>
+                        <option value="physics">Фізика</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="motivation">Рівень мотивації до навчання:</label>
+                    <input type="range" id="motivation" name="motivation" min="0" max="10" value="8">
+                </p>
+                <p>
+                    <label for="study-time">Зручний час для консультацій:</label>
+                    <input type="time" id="study-time" name="consult_time" value="16:30">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Навички та вподобання</legend>
+
+                <p>
+                    <label for="skills-text">Опишіть свої навички:</label><br>
+                    <textarea id="skills-text" name="skills" rows="4" cols="40" placeholder="HTML, CSS, основи JavaScript, робота з Figma"></textarea>
+                </p>
+                <p>
+                    <label for="cv-file">Додайте резюме:</label>
+                    <input type="file" id="cv-file" name="cv">
+                </p>
+                <p>
+                    <label for="theme-color">Улюблений колір:</label>
+                    <input type="color" id="theme-color" name="color" value="#1f7a8c">
+                </p>
+            </fieldset>
+
+            <p>
+                <input type="submit" value="Надіслати анкету">
+                <input type="reset" value="Очистити">
+            </p>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hertsolinska Anhelina TK-41</p>
+    </footer>
+</body>
+</html>

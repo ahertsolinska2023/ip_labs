@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотощоденник велопрогулянок — Лабораторна 3</title>
+</head>
+<body>
+    <header>
+        <h1>Фотощоденник велопрогулянок</h1>
+        <p>Місто очима студентки: графіка, відео, звук і карти на одній сторінці.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Обкладинка</h2>
+            <figure>
+                <img src="files/channels4_profile.jpg" alt="Логотип ІТ коледжу Львівської політехніки" width="160" height="160">
+                <figcaption>ІТ коледж Львівської політехніки</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Про проєкт</h2>
+            <p>
+                Щовихідного я виїжджаю на велосипеді в нове місце міста та знімаю про це
+                короткі відео й звукові нотатки. Тут зібрано найцікавіше:
+            </p>
+            <ul>
+                <li>🚲 маршрути довжиною до 25 км;</li>
+                <li>📷 фото набережних, дворів і мостів;</li>
+                <li>🎧 записи звуків міста;</li>
+                <li>🗺️ мапа з відмітками зупинок.</li>
+            </ul>
+            <button type="button">Стежити за оновленнями</button>
+        </section>
+
+        <section>
+            <h2>Відео з маршруту</h2>
+            <video src="files/video.mp4" width="640" controls>
+                <p>
+                    Ваш браузер не підтримує відео HTML5.
+                    <a href="files/video.mp4">Завантажте ролик</a> і перегляньте його локально.
+                </p>
+            </video>
+        </section>
+
+        <section>
+            <h2>Звукова нотатка</h2>
+            <audio src="files/videoplayback.m4a" controls>
+                Ваш браузер не підтримує елемент audio.
+            </audio>
+        </section>
+
+        <section>
+            <h2>Відео з YouTube</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/jNQXAC9IVRw"
+                    title="Вбудоване відео YouTube" allowfullscreen loading="lazy"></iframe>
+        </section>
+
+        <section>
+            <h2>Мапа маршруту: Поділ, Київ</h2>
+            <iframe title="Мапа Подолу в Києві" width="640" height="420" loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=30.4900,50.4500,30.5500,50.4800&amp;layer=mapnik&amp;marker=50.4668,30.5170"></iframe>
+        </section>
+    </main>
+
+    <aside>
+        <h2>Посилання</h2>
+        <p><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap — відкрита мапа світу</a></p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Hertsolinska Anhelina TK-41</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2a6e"/><stop offset="1" stop-color="#a8436c"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <g><rect x="80" y="70" width="640" height="360" fill="#7b3a62"/><path d="M80 70 q60 -40 120 0 q60 -40 120 0 q60 -40 120 0 q60 -40 120 0 q60 -40 120 0 v40 H80 z" fill="#c1496b"/></g>
+  <g fill="#f5c146"><path d="M170 150 l20 -30 l20 30 v40 h-40 z"/><path d="M370 160 l20 -30 l20 30 v40 h-40 z"/><path d="M570 150 l20 -30 l20 30 v40 h-40 z"/></g>
+  <g stroke="#ffe29a" stroke-width="3"><line x1="190" y1="110" x2="190" y2="70"/><line x1="390" y1="120" x2="390" y2="80"/><line x1="590" y1="110" x2="590" y2="70"/></g>
+  <g fill="#2fa8a0"><rect x="130" y="290" width="150" height="110"/><rect x="330" y="290" width="150" height="110" fill="#e07a3c"/><rect x="530" y="290" width="150" height="110" fill="#6b4ac7"/></g>
+  <rect x="0" y="430" width="800" height="70" fill="#2b1b3a"/>
+  <text x="400" y="475" font-family="Palatino Linotype, serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">Базар</text>
+</svg>

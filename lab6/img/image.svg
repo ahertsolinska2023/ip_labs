@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+    <rect width="240" height="240" rx="24" fill="#f3e5f5"/>
+    <circle cx="120" cy="100" r="46" fill="#7b2d8b"/>
+    <path d="M40 200 Q120 120 200 200 Z" fill="#b45fc7"/>
+    <text x="50%" y="226" text-anchor="middle" fill="#4a1457" font-size="18" font-family="Tahoma, sans-serif">Ілюстрація</text>
+</svg>

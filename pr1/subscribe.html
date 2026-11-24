@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підписка | Маршрути Ангеліни</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-top">
+        <h1>Підписка на оновлення <span role="img" aria-label="поштова скринька">📬</span></h1>
+        <p>Хочете першими дізнаватися про нові міста та поради для подорожей? Залишайте адресу — і лист прийде вам сам.</p>
+    </header>
+    <nav class="site-nav" aria-label="Основне меню">
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="vienna.html">Відень</a></li>
+            <li><a href="istanbul.html">Стамбул</a></li>
+            <li><a href="reykjavik.html">Рейк’явік</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+            <li><a href="subscribe.html" aria-current="page">Підписка</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Форма підписки</h2>
+            <form action="#" method="post">
+                <label for="news-email">Ваша електронна адреса:</label>
+                <input type="email" id="news-email" name="email" placeholder="name@example.com" required>
+
+                <p class="consent-row">
+                    <input type="checkbox" id="news-consent" name="consent" required>
+                    <label for="news-consent">Погоджуюсь отримувати листи з новинами блогу</label>
+                </p>
+
+                <button type="submit">Підписатися</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <nav aria-label="Корисні посилання">
+            <ul class="foot-links">
+                <li><a href="#">Про мене</a></li>
+                <li><a href="#">Політика конфіденційності</a></li>
+                <li><a href="#">Умови використання</a></li>
+            </ul>
+        </nav>
+        <div class="social-row">
+            <a href="#" title="Faceblock"><img src="img/facebook.svg" alt="Faceblock" width="32" height="32"></a>
+            <a href="#" title="Tweety"><img src="img/twitter.svg" alt="Tweety" width="32" height="32"></a>
+            <a href="#" title="Instadrama"><img src="img/instagram.svg" alt="Instadrama" width="32" height="32"></a>
+        </div>
+        <div class="foot-contact">
+            <p>Пошта: <a href="mailto:anhelina.hertsolinska@example.com">anhelina.hertsolinska@example.com</a> · <a href="contact.html">Сторінка контактів</a></p>
+        </div>
+        <p>&copy; 2035 Hertsolinska Anhelina Travel Notes. Усі права захищено.</p>
+    </footer>
+</body>
+</html>

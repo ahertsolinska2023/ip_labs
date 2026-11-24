@@ -1,0 +1,120 @@
+/* Лабораторна 5: блочна модель, відступи, flex-сітка плиток */
+
+:root {
+  --graphite: #22262e;
+  --paper: #f3f1ec;
+  --amber: #ffb703;
+  --gap: 10px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Candara, Calibri, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--graphite);
+  background-color: var(--paper);
+}
+
+main {
+  padding: 28px 0;
+}
+
+/* --- Контейнер блоку --- */
+header#featured_container {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+header#featured_container .wrap {
+  box-sizing: border-box;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header#featured_container .highlights {
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Рядки з плитками (flex) --- */
+header#featured_container .line {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 calc(var(--gap) * -1);
+}
+
+header#featured_container .tile {
+  box-sizing: border-box;
+  width: 50%;
+  margin: 0;
+  padding: var(--gap);
+}
+
+header#featured_container .tile a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  background-color: var(--graphite);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+header#featured_container .tile-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border: 0;
+  transition: transform 0.5s ease;
+}
+
+/* затемнення під заголовком */
+header#featured_container .tile-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 65%;
+  background: linear-gradient(to bottom, rgba(34, 38, 46, 0) 0%, rgba(34, 38, 46, 0.9) 100%);
+}
+
+header#featured_container .tile-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  transition: color 0.3s;
+}
+
+header#featured_container .tile a:hover .tile-img {
+  transform: scale(1.06);
+}
+
+header#featured_container .tile a:hover .tile-title {
+  color: var(--amber);
+}
+
+@media (max-width: 767px) {
+  header#featured_container .tile {
+    width: 100%;
+  }
+
+  header#featured_container .tile-title {
+    padding: 0 14px 12px;
+    font-size: 16px;
+  }
+}

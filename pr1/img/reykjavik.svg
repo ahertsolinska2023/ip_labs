@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d3ee"/><stop offset="1" stop-color="#e9f3fa"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <polygon points="0,330 150,150 300,330" fill="#d6e6f2"/><polygon points="240,330 420,110 600,330" fill="#c4d9e8"/><polygon points="520,330 680,170 800,330" fill="#d6e6f2"/>
+  <polygon points="420,110 450,160 420,150 395,165" fill="#fff"/>
+  <g><rect x="90" y="340" width="90" height="90" fill="#e4572e"/><polygon points="80,340 135,295 190,340" fill="#2a3b4d"/><rect x="230" y="355" width="90" height="75" fill="#f3b61f"/><polygon points="220,355 275,315 330,355" fill="#2a3b4d"/><rect x="400" y="345" width="100" height="85" fill="#3a8fb7"/><polygon points="390,345 450,300 510,345" fill="#2a3b4d"/><rect x="580" y="350" width="110" height="80" fill="#e4572e"/><polygon points="570,350 635,305 700,350" fill="#2a3b4d"/></g>
+  <rect x="0" y="430" width="800" height="70" fill="#2a3b4d"/>
+  <text x="400" y="475" font-family="Palatino Linotype, serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">Рейк’явік</text>
+</svg>

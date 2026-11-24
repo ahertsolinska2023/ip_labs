@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти | Маршрути Ангеліни</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-top">
+        <h1>Напишіть мені <span role="img" aria-label="конверт">✉️</span></h1>
+        <p>Маєте запитання, пораду щодо маршруту чи власну історію? Пишіть — я відповідаю на кожен лист.</p>
+    </header>
+    <nav class="site-nav" aria-label="Основне меню">
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="vienna.html">Відень</a></li>
+            <li><a href="istanbul.html">Стамбул</a></li>
+            <li><a href="reykjavik.html">Рейк’явік</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contact.html" aria-current="page">Контакти</a></li>
+            <li><a href="subscribe.html">Підписка</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Форма зворотного зв’язку</h2>
+            <form action="#" method="post">
+                <label for="visitor-name">Ваше ім’я:</label>
+                <input type="text" id="visitor-name" name="name" placeholder="Наприклад, Марта" required>
+
+                <label for="visitor-email">Електронна пошта:</label>
+                <input type="email" id="visitor-email" name="email" placeholder="name@example.com" required>
+
+                <label for="msg-topic">Тема листа:</label>
+                <input type="text" id="msg-topic" name="topic" placeholder="Про що розповісте?" required>
+
+                <label for="msg-body">Повідомлення:</label>
+                <textarea id="msg-body" name="message" rows="6" placeholder="Напишіть кілька слів..." required></textarea>
+
+                <button type="submit">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <nav aria-label="Корисні посилання">
+            <ul class="foot-links">
+                <li><a href="#">Про мене</a></li>
+                <li><a href="#">Політика конфіденційності</a></li>
+                <li><a href="#">Умови використання</a></li>
+            </ul>
+        </nav>
+        <div class="social-row">
+            <a href="#" title="Faceblock"><img src="img/facebook.svg" alt="Faceblock" width="32" height="32"></a>
+            <a href="#" title="Tweety"><img src="img/twitter.svg" alt="Tweety" width="32" height="32"></a>
+            <a href="#" title="Instadrama"><img src="img/instagram.svg" alt="Instadrama" width="32" height="32"></a>
+        </div>
+        <div class="foot-contact">
+            <p>Пошта: <a href="mailto:anhelina.hertsolinska@example.com">anhelina.hertsolinska@example.com</a> · <a href="contact.html">Сторінка контактів</a></p>
+        </div>
+        <p>&copy; 2035 Hertsolinska Anhelina Travel Notes. Усі права захищено.</p>
+    </footer>
+</body>
+</html>

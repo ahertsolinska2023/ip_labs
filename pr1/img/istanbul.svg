@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb870"/><stop offset="1" stop-color="#e0566b"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="600" cy="160" r="60" fill="#fff2c9" opacity=".8"/>
+  <g fill="#2b1b3a"><path d="M250 430 v-150 a90 90 0 0 1 180 0 v150 z"/><rect x="170" y="190" width="18" height="240"/><polygon points="170,190 179,150 188,190"/><rect x="490" y="210" width="18" height="220"/><polygon points="490,210 499,170 508,210"/><rect x="600" y="260" width="14" height="170"/><polygon points="600,260 607,228 614,260"/><circle cx="340" cy="188" r="12"/></g>
+  <rect x="0" y="430" width="800" height="70" fill="#2b1b3a"/>
+  <text x="400" y="475" font-family="Palatino Linotype, serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">Стамбул</text>
+</svg>

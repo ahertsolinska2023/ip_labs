@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#f7f0c8"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <g><rect x="90" y="240" width="620" height="190" fill="#f2c94c"/><rect x="330" y="190" width="140" height="240" fill="#e8b830"/><polygon points="330,190 400,130 470,190" fill="#9c5b3a"/></g>
+  <g fill="#fff"><rect x="120" y="280" width="30" height="50"/><rect x="190" y="280" width="30" height="50"/><rect x="260" y="280" width="30" height="50"/><rect x="510" y="280" width="30" height="50"/><rect x="580" y="280" width="30" height="50"/><rect x="650" y="280" width="30" height="50"/><rect x="375" y="260" width="50" height="80"/></g>
+  <rect x="0" y="430" width="800" height="70" fill="#4a7c4a"/>
+  <text x="400" y="475" font-family="Palatino Linotype, serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">Шенбрунн</text>
+</svg>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Trivia — цікаві факти та вікторини з усього світу</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Головне меню">
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trivia">Trivia</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#scores">Scores</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>Вітаємо у World Trivia</h1>
+            <p>World Trivia — сайт для тих, хто любить дізнаватися щось нове. Читайте короткі факти про природу, історію й науку, перевіряйте себе у вікторинах та порівнюйте свої бали з іншими гравцями.</p>
+        </section>
+
+        <section id="trivia">
+            <h2>Trivia: чи знали ви?</h2>
+            <article class="fact">
+                <img src="img/moon.svg" alt="Схематичне зображення Місяця з кратерами">
+                <div>
+                    <h3>Місяць, що віддаляється</h3>
+                    <p>Щороку Місяць віддаляється від Землі приблизно на 3,8 сантиметра.</p>
+                </div>
+            </article>
+
+            <article class="fact">
+                <img src="img/bee.svg" alt="Схематичне зображення бджоли">
+                <div>
+                    <h3>Працьовита бджола</h3>
+                    <p>Щоб зібрати кілограм меду, бджолина родина облітає мільйони квіток.</p>
+                </div>
+            </article>
+
+            <article class="fact">
+                <img src="img/pyramid.svg" alt="Піраміда на тлі сонця">
+                <div>
+                    <h3>Піраміда Хеопса</h3>
+                    <p>Понад 3 800 років ця піраміда в Гізі була найвищою спорудою у світі.</p>
+                </div>
+            </article>
+
+            <article class="fact">
+                <img src="img/volcano.svg" alt="Вулкан із димом над кратером">
+                <div>
+                    <h3>Вулкани Землі</h3>
+                    <p>На нашій планеті налічується близько 1 350 потенційно активних вулканів.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="categories">
+            <h2>Categories: оберіть тему</h2>
+            <ul class="category-list" aria-label="Список категорій">
+                <li><a href="#categories">Наука</a></li>
+                <li><a href="#categories">Історія</a></li>
+                <li><a href="#categories">Природа</a></li>
+                <li><a href="#categories">Мистецтво</a></li>
+                <li><a href="#categories">Спорт</a></li>
+            </ul>
+        </section>
+
+        <section id="scores">
+            <h2>Scores: найкращі результати</h2>
+            <table>
+                <caption class="visually-hidden">Таблиця найкращих результатів гравців</caption>
+                <thead>
+                    <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Country</th><th scope="col">Category</th><th scope="col">Date</th></tr>
+                </thead>
+                <tbody>
+                <tr><td>1</td><td>Олена Бойко</td><td>980</td><td>Україна</td><td>Наука</td><td>12.03.2026</td></tr>
+                <tr><td>2</td><td>Marco Rossi</td><td>945</td><td>Італія</td><td>Історія</td><td>08.03.2026</td></tr>
+                <tr><td>3</td><td>Ірина Мельник</td><td>910</td><td>Україна</td><td>Природа</td><td>15.03.2026</td></tr>
+                <tr><td>4</td><td>Jonas Weber</td><td>880</td><td>Німеччина</td><td>Спорт</td><td>02.03.2026</td></tr>
+                <tr><td>5</td><td>Taro Sato</td><td>860</td><td>Японія</td><td>Мистецтво</td><td>19.03.2026</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="subscribe">
+            <h2>Subscribe: щоденна головоломка</h2>
+            <p>Підпишіться й отримуйте щодня одну нову цікаву задачу на кмітливість.</p>
+            <button type="button" class="subscribe-btn" aria-label="Підписатися на Puzzle of the Day">Puzzle of the Day</button>
+        </section>
+
+        <section id="contact">
+            <h2>Contact: напишіть нам</h2>
+            <p>Маєте запитання, ідею нового факту чи знайшли помилку? Залиште повідомлення, і ми відповімо.</p>
+            <form action="#" method="post" aria-label="Контактна форма">
+                <label for="name">Ім’я</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Повідомлення</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 World Trivia. Hertsolinska Anhelina TK-41.</p>
+    </footer>
+</body>
+</html>

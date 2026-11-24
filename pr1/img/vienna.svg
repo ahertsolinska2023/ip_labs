@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d6a8"/><stop offset="1" stop-color="#c97b84"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="620" cy="120" r="50" fill="#fff" opacity=".4"/>
+  <g fill="#3a1f2b" opacity=".9"><rect x="330" y="150" width="140" height="280"/><polygon points="330,150 400,40 470,150"/><rect x="396" y="10" width="8" height="40"/><rect x="120" y="270" width="150" height="160"/><polygon points="120,270 195,200 270,270"/><rect x="540" y="300" width="170" height="130"/></g>
+  <g fill="#f6d6a8"><rect x="365" y="210" width="16" height="40"/><rect x="420" y="210" width="16" height="40"/><rect x="365" y="290" width="16" height="40"/><rect x="420" y="290" width="16" height="40"/></g>
+  <rect x="0" y="430" width="800" height="70" fill="#3a1f2b"/>
+  <text x="400" y="475" font-family="Palatino Linotype, serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">Відень</text>
+</svg>

@@ -1,0 +1,301 @@
+/* Практична 1 — «Маршрути Ангеліни»: бордово-кремова тема */
+
+:root {
+    --wine: #7a1f3d;
+    --wine-deep: #4f1228;
+    --cream: #f7f0e6;
+    --gold: #c9a227;
+    --ink: #2c1e24;
+    --card: #fffaf3;
+    --edge: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink);
+    background-color: var(--cream);
+}
+
+h1, h2, h3, p, ul, figure {
+    margin: 0 0 14px;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--wine);
+}
+
+/* ---------- Шапка ---------- */
+.site-top {
+    padding: 36px 8% 30px;
+    color: #fff;
+    background: linear-gradient(120deg, var(--wine-deep), var(--wine));
+    border-bottom: 5px solid var(--gold);
+}
+
+.site-top h1 {
+    font-size: 34px;
+    letter-spacing: .5px;
+}
+
+.site-top p {
+    max-width: 780px;
+    margin-bottom: 0;
+    opacity: .92;
+}
+
+/* ---------- Меню (flex) ---------- */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--wine-deep);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 10px 12px;
+}
+
+.site-nav a {
+    display: block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color .25s, color .25s;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    background: var(--gold);
+    color: var(--wine-deep);
+}
+
+/* ---------- Основний вміст ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+}
+
+section {
+    margin: 26px 0;
+    padding: 22px 26px;
+    background: var(--card);
+    border-radius: var(--edge);
+    box-shadow: 0 2px 8px rgba(79, 18, 40, .12);
+}
+
+section h2 {
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--gold);
+    color: var(--wine);
+}
+
+.sight-list li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.sight-list li::before {
+    content: "\2726";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+}
+
+figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+figure figcaption {
+    margin-top: 8px;
+    font-style: italic;
+    color: #6a5058;
+}
+
+iframe {
+    display: block;
+    max-width: 100%;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* ---------- Галерея (grid) ---------- */
+.city-showcase ul,
+.photo-gallery ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 0;
+}
+
+.city-showcase li,
+.photo-gallery li {
+    overflow: hidden;
+    margin: 0;
+    background: #fff;
+    border-radius: var(--edge);
+    box-shadow: 0 3px 10px rgba(79, 18, 40, .15);
+    transition: transform .25s;
+}
+
+.city-showcase li:hover,
+.photo-gallery li:hover {
+    transform: translateY(-5px);
+}
+
+.city-showcase figure,
+.photo-gallery figure {
+    margin: 0;
+}
+
+.city-showcase img,
+.photo-gallery img {
+    width: 100%;
+    border-radius: 0;
+}
+
+.city-showcase figcaption,
+.photo-gallery figcaption {
+    margin: 0;
+    padding: 14px 16px 18px;
+    text-align: center;
+}
+
+/* ---------- Форми ---------- */
+form {
+    max-width: 620px;
+    margin: 12px auto;
+    padding: 24px;
+    background: #fff;
+    border-left: 6px solid var(--wine);
+    border-radius: var(--edge);
+    box-shadow: 0 2px 8px rgba(79, 18, 40, .12);
+}
+
+form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 9px 11px;
+    font: inherit;
+    border: 1px solid #d6c5b8;
+    border-radius: 8px;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--wine);
+}
+
+.consent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.consent-row label {
+    display: inline;
+    margin: 0;
+    font-weight: normal;
+}
+
+form button {
+    padding: 10px 26px;
+    font: inherit;
+    font-weight: bold;
+    color: #fff;
+    background: var(--wine);
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color .25s;
+}
+
+form button:hover {
+    background: var(--wine-deep);
+}
+
+/* ---------- Футер ---------- */
+.site-foot {
+    padding: 28px 20px;
+    text-align: center;
+    color: #f1e4e8;
+    background: var(--wine-deep);
+    border-top: 5px solid var(--gold);
+}
+
+.foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+}
+
+.social-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.site-foot a {
+    color: #fff;
+}
+
+.site-foot p {
+    margin: 8px 0;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+    .city-showcase ul,
+    .photo-gallery ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        font-size: 16px;
+    }
+
+    .city-showcase ul,
+    .photo-gallery ul {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 16px;
+    }
+}

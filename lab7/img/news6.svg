@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+  <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#264653"/><stop offset="1" stop-color="#2a9d8f"/></linearGradient></defs>
+  <rect width="400" height="250" fill="url(#sea)"/>
+  <circle cx="228" cy="62" r="34" fill="#fff" opacity=".22"/>
+  <path d="M0 170 Q50 150 100 170 T200 170 T300 170 T400 170 V250 H0 Z" fill="#fff" opacity="0.10"/><path d="M0 192 Q50 172 100 192 T200 192 T300 192 T400 192 V250 H0 Z" fill="#fff" opacity="0.15"/><path d="M0 214 Q50 194 100 214 T200 214 T300 214 T400 214 V250 H0 Z" fill="#fff" opacity="0.20"/>
+  <path d="M168 150 h70 l-14 24 h-42 z" fill="#fff" opacity=".85"/><path d="M203 150 v-48 l32 48 z" fill="#fff" opacity=".6"/>
+  <text x="200" y="228" font-family="Candara, Calibri, sans-serif" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle" opacity=".9">Новина 6</text>
+</svg>
