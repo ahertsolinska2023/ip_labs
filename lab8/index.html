@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна 8 (SCSS) — адаптивні стилі: сторінка новин</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Шапка (варіант 2): header#hero_container, розкладка на flex -->
+<header id="hero_container">
+    <!-- Верхній рядок: бренд, меню, перемикач мови -->
+    <div class="masthead">
+        <a href="#" class="brand">
+            <span class="brand-mark">ЧМ</span>
+            <span class="brand-name">Чорноморський<br>меридіан</span>
+        </a>
+
+        <input type="checkbox" id="nav-check" class="nav-check">
+        <label for="nav-check" class="nav-burger" aria-label="Відкрити меню">
+            <span></span><span></span><span></span>
+        </label>
+
+        <nav class="site-menu" aria-label="Головне меню">
+            <ul>
+                <li><a href="#">Про центр</a></li>
+                <li><a href="#">Експедиції</a></li>
+                <li><a href="#">Освіта</a></li>
+                <li><a href="#">Дослідження</a></li>
+                <li><a href="#feed">Новини</a></li>
+                <li><a href="#">Контакти</a></li>
+            </ul>
+        </nav>
+
+        <div class="locale">
+            <a href="#" class="active">UA</a>
+            <a href="#">EN</a>
+        </div>
+    </div>
+
+    <!-- Банер -->
+    <div class="banner">
+        <div class="banner-copy">
+            <p class="banner-kicker">Морський науковий центр</p>
+            <h1 class="banner-title">Чорноморський меридіан</h1>
+            <p class="banner-text">
+                Одеський дослідницький центр, де вивчають течії, мешканців моря та клімат узбережжя.
+                Експедиції, відкриті лекції й освітні програми для студентів та школярів.
+            </p>
+            <div class="banner-actions">
+                <a href="#" class="action action-main">Долучитися</a>
+                <a href="#feed" class="action action-ghost">Новини</a>
+            </div>
+        </div>
+
+        <ul class="banner-facts">
+            <li><strong>1957</strong><span>рік заснування</span></li>
+            <li><strong>9</strong><span>лабораторій</span></li>
+            <li><strong>120+</strong><span>експедицій</span></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Основний вміст: div.main-container зі стрічкою новин на grid -->
+<main>
+    <div class="main-container">
+        <section id="feed" class="feed">
+            <div class="feed-head">
+                <h2>Новини центру</h2>
+                <a href="#" class="feed-more">Усі новини &rarr;</a>
+            </div>
+
+            <div class="feed-grid">
+            <article class="feed-item feed-item--lead">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news1.svg" alt="Ілюстрація до новини 1"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Дослідження</span>
+                        <h3 class="feed-heading">Науковці центру завершили картування течій біля Одеської затоки</h3>
+                        <time class="feed-time" datetime="2026-11-20">20 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news2.svg" alt="Ілюстрація до новини 2"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Експедиції</span>
+                        <h3 class="feed-heading">Науково-дослідне судно повернулося з осінньої експедиції</h3>
+                        <time class="feed-time" datetime="2026-11-19">19 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news3.svg" alt="Ілюстрація до новини 3"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Освіта</span>
+                        <h3 class="feed-heading">Відкрито набір на зимову школу морської біології</h3>
+                        <time class="feed-time" datetime="2026-11-18">18 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news4.svg" alt="Ілюстрація до новини 4"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Партнери</span>
+                        <h3 class="feed-heading">Підписано угоду про обмін даними з портовими лабораторіями Європи</h3>
+                        <time class="feed-time" datetime="2026-11-17">17 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news5.svg" alt="Ілюстрація до новини 5"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Події</span>
+                        <h3 class="feed-heading">День відкритих дверей в океанаріумі центру</h3>
+                        <time class="feed-time" datetime="2026-11-15">15 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news6.svg" alt="Ілюстрація до новини 6"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Спорт</span>
+                        <h3 class="feed-heading">Команда центру з парусного спорту здобула кубок регати</h3>
+                        <time class="feed-time" datetime="2026-11-14">14 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            <article class="feed-item">
+                <a href="#">
+                    <div class="feed-media"><img src="img/news7.svg" alt="Ілюстрація до новини 7"></div>
+                    <div class="feed-text">
+                        <span class="feed-label">Культура</span>
+                        <h3 class="feed-heading">У вестибюлі відкрилася виставка студентських фотографій моря</h3>
+                        <time class="feed-time" datetime="2026-11-12">12 листопада 2026</time>
+                    </div>
+                </a>
+            </article>
+
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="page-foot">
+    <p>&copy; 2026 Hertsolinska Anhelina TK-41 · Лабораторна робота № 8. <a href="../index.html">На головну</a></p>
+</footer>
+
+</body>
+</html>

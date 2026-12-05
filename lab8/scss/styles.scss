@@ -1,0 +1,707 @@
+@use "sass:list";
+
+/* ==========================================================================
+   Лабораторна робота №8 — використання SCSS для створення адаптивних стилів
+   Тема (з лаб. 7): сторінка новин Одеського центру (Flexbox, Grid, transitions)
+   Виконала: студентка Герцолінська Ангеліна, група ТК-41
+   Компіляція: sass --watch scss:css  (створює css/styles.css та styles.css.map)
+   Підхід: mobile-first — базові стилі для мобільних, далі @include respond-to()
+   ========================================================================== */
+
+// ---------- Кольори ----------
+$primary-color: #0f5c6e;     // глибока бірюза
+$secondary-color: #ff7f50;   // корал (акцент)
+$text-color: #16262b;        // основний текст
+$dark-color: #0b2f3a;        // темна морська синь
+$muted-color: #5d7378;       // приглушений текст
+$bg-color: #f0f6f5;          // фон сторінки
+$surface-color: #ffffff;     // фон карток
+$white: #fff;
+
+// ---------- Шрифт ----------
+$font-main: Candara, Calibri, "Gill Sans MT", sans-serif;
+
+// ---------- Розміри шрифтів ----------
+$fs-label: 12px;
+$fs-small: 13px;
+$fs-caption: 14px;
+$fs-body: 16px;
+$fs-card-title: 17px;
+$fs-lead: 18px;
+$fs-lead-title: 22px;
+$fs-stat-mobile: 24px;
+$fs-h2-mobile: 26px;
+$fs-stat: 32px;
+$fs-h2: 34px;
+$fs-title-mobile: 34px;
+$fs-title-tablet: 44px;
+$fs-title: 56px;
+
+// ---------- Інше ----------
+$round: 18px;
+$shadow-soft: 0 2px 8px rgba(11, 47, 58, .1);
+$shadow-lift: 0 14px 30px rgba(11, 47, 58, .18);
+$ease: .3s ease;
+
+// ---------- Брейкпоінти ----------
+$breakpoints: (
+    mobile: 576px,
+    tablet: 768px,
+    desktop: 1024px
+);
+
+@mixin respond-to($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media (min-width: map-get($breakpoints, $breakpoint)) {
+            @content;
+        }
+    }
+}
+
+// ---------- Власні міксини ----------
+// flex-контейнер з необов'язковими параметрами (null — властивість не виводиться)
+@mixin flex($direction: row, $justify: null, $align: null, $gap: null) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+    gap: $gap;
+}
+
+// плавні переходи для списку властивостей з однаковим часом
+@mixin ease-transition($props...) {
+    $items: ();
+    @each $prop in $props {
+        $items: list.append($items, $prop $ease, comma);
+    }
+    transition: $items;
+}
+
+// декоративна лінія під елементом (псевдоелемент ::after)
+@mixin underline-bar($width, $height, $radius: null) {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: $width;
+    height: $height;
+    border-radius: $radius;
+    background: $secondary-color;
+}
+
+// ============================ Скидання ============================
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: $font-main;
+    color: $text-color;
+    background: $bg-color;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+// ============================ Анімації ============================
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(-100%); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 127, 80, .6); }
+    50%      { box-shadow: 0 0 0 12px rgba(255, 127, 80, 0); }
+}
+
+@keyframes shiftBg {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+}
+
+// ===================== header#hero_container (flex) =====================
+#hero_container {
+    @include flex(column);
+    min-height: 92vh;
+    color: $white;
+    background:
+        linear-gradient(90deg, rgba(11, 47, 58, .85), rgba(15, 92, 110, .35)),
+        url("../img/hero.svg") center / cover no-repeat;
+}
+
+// --- верхній рядок з логотипом і меню ---
+.masthead {
+    @include flex(row, space-between, center, 20px);
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    animation: dropIn .7s ease-out both;
+
+    @include respond-to(tablet) {
+        justify-content: center;
+        padding: 20px 5%;
+    }
+
+    @include respond-to(desktop) {
+        justify-content: space-between;
+    }
+}
+
+.brand {
+    @include flex(row, null, center, 12px);
+
+    @include respond-to(tablet) {
+        flex: 1 1 auto;
+    }
+
+    @include respond-to(desktop) {
+        flex: 0 1 auto;
+    }
+
+    &:hover .brand-mark {
+        transform: rotate(360deg);
+    }
+
+    &-mark {
+        @include flex(row, center, center);
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: $white;
+        color: $primary-color;
+        font-weight: 800;
+        transition: transform .6s ease;
+    }
+
+    &-name {
+        font-size: $fs-caption;
+        font-weight: 700;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+}
+
+.site-menu {
+    // мобільні: меню згорнуте й розкривається чекбоксом-бургером
+    order: 3;
+    flex-basis: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+
+    .nav-check:checked ~ & {
+        max-height: 400px;
+
+        @include respond-to(tablet) {
+            max-height: none;
+        }
+    }
+
+    @include respond-to(tablet) {
+        max-height: none;
+        overflow: visible;
+        transition: none;
+    }
+
+    @include respond-to(desktop) {
+        order: 0;
+        flex-basis: auto;
+    }
+
+    ul {
+        @include flex(column, center, center, 14px);
+        flex-wrap: wrap;
+        padding: 10px 0;
+        list-style: none;
+
+        @include respond-to(tablet) {
+            flex-direction: row;
+            align-items: normal;
+            gap: 20px;
+            padding: 0;
+        }
+
+        @include respond-to(desktop) {
+            gap: 28px;
+        }
+    }
+
+    a {
+        position: relative;
+        padding: 6px 0;
+        font-weight: 600;
+        @include ease-transition(color);
+
+        // лінія під пунктом меню розтягується при ховері
+        &::after {
+            @include underline-bar(100%, 2px);
+            transform: scaleX(0);
+            transform-origin: left;
+            @include ease-transition(transform);
+        }
+
+        &:hover {
+            color: $secondary-color;
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+}
+
+.locale {
+    display: flex;
+    gap: 6px;
+    order: 1;
+    margin-left: auto;
+
+    @include respond-to(tablet) {
+        order: 0;
+        margin-left: 0;
+    }
+
+    a {
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 10px;
+        font-size: $fs-small;
+        font-weight: 600;
+        @include ease-transition(background-color, color);
+
+        &.active,
+        &:hover {
+            background: $white;
+            color: $primary-color;
+        }
+    }
+}
+
+// кнопка-бургер: лише на вузьких екранах
+.nav-check {
+    display: none;
+
+    &:checked + .nav-burger span {
+        &:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+        }
+
+        &:nth-child(2) {
+            opacity: 0;
+        }
+
+        &:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+        }
+    }
+}
+
+.nav-burger {
+    @include flex(column, space-between);
+    order: 2;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+
+    @include respond-to(tablet) {
+        display: none;
+        order: 0;
+    }
+
+    span {
+        height: 3px;
+        border-radius: 2px;
+        background: $white;
+        @include ease-transition(transform, opacity);
+    }
+}
+
+// --- банер ---
+.banner {
+    @include flex(column, space-between, stretch, 40px);
+    flex: 1;
+    padding: 30px 20px 40px;
+    text-align: center;
+
+    @include respond-to(tablet) {
+        align-items: flex-start;
+        padding: 40px 5% 60px;
+        text-align: start;
+    }
+
+    @include respond-to(desktop) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    &-copy {
+        flex: 1 1 60%;
+        max-width: 700px;
+
+        > * {
+            animation: riseIn .8s ease-out both;
+        }
+
+        > :nth-child(2) { animation-delay: .15s; }
+        > :nth-child(3) { animation-delay: .3s; }
+        > :nth-child(4) { animation-delay: .45s; }
+    }
+
+    &-kicker {
+        color: $secondary-color;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    &-title {
+        margin: 10px 0 20px;
+        font-size: $fs-title-mobile;
+        line-height: 1.1;
+
+        @include respond-to(tablet) {
+            font-size: $fs-title-tablet;
+        }
+
+        @include respond-to(desktop) {
+            font-size: $fs-title;
+        }
+    }
+
+    &-text {
+        margin-bottom: 30px;
+        font-size: $fs-body;
+        opacity: .9;
+
+        @include respond-to(tablet) {
+            font-size: $fs-lead;
+        }
+    }
+
+    &-actions {
+        @include flex(column, null, null, 16px);
+        flex-wrap: wrap;
+
+        // 576px: значення те саме, що й у мобільній версії — вигляд не змінюється
+        @include respond-to(mobile) {
+            gap: 16px;
+        }
+
+        @include respond-to(tablet) {
+            flex-direction: row;
+        }
+    }
+
+    &-facts {
+        @include flex(row, center, null, 12px);
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        list-style: none;
+
+        @include respond-to(tablet) {
+            justify-content: normal;
+            gap: 20px;
+            width: 100%;
+        }
+
+        @include respond-to(desktop) {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            width: auto;
+        }
+
+        li {
+            @include flex(column, null, center);
+            flex: 1 1 120px;
+            padding: 12px;
+            border-left: none;
+            border-top: 4px solid $secondary-color;
+            border-radius: 0 0 $round $round;
+            background: rgba(255, 255, 255, .1);
+            backdrop-filter: blur(4px);
+            animation: riseIn .8s ease-out both;
+            @include ease-transition(background-color, transform);
+
+            @include respond-to(tablet) {
+                flex: 1 1 0;
+                align-items: normal;
+                padding: 18px 26px;
+                border-left: 4px solid $secondary-color;
+                border-top: none;
+                border-radius: 0 $round $round 0;
+            }
+
+            @include respond-to(desktop) {
+                flex: 0 1 auto;
+            }
+
+            &:nth-child(2) { animation-delay: .6s; }
+            &:nth-child(3) { animation-delay: .75s; }
+            &:first-child  { animation-delay: .45s; }
+
+            &:hover {
+                background: rgba(255, 255, 255, .2);
+                transform: translateX(-6px);
+            }
+        }
+
+        strong {
+            font-size: $fs-stat-mobile;
+            line-height: 1.1;
+
+            @include respond-to(tablet) {
+                font-size: $fs-stat;
+            }
+        }
+
+        span {
+            font-size: $fs-caption;
+            opacity: .85;
+        }
+    }
+}
+
+.action {
+    @include flex(row, center, center);
+    display: inline-flex;
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    @include ease-transition(transform, background-color, color, box-shadow);
+
+    &-main {
+        background: $secondary-color;
+        color: $dark-color;
+        animation: glow 2s infinite 1.5s;
+    }
+
+    &-ghost {
+        border: 2px solid $white;
+
+        &:hover {
+            background: $white;
+            color: $primary-color;
+        }
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    }
+}
+
+// ===================== main > div.main-container =====================
+.main-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    @include respond-to(tablet) {
+        padding: 60px 5%;
+    }
+}
+
+.feed {
+    &-head {
+        @include flex(row, space-between, baseline, 10px);
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+
+        h2 {
+            position: relative;
+            padding-bottom: 10px;
+            font-size: $fs-h2-mobile;
+            color: $dark-color;
+
+            @include respond-to(tablet) {
+                font-size: $fs-h2;
+            }
+
+            &::after {
+                @include underline-bar(60px, 4px, 2px);
+            }
+        }
+    }
+
+    &-more {
+        color: $primary-color;
+        font-weight: 700;
+        @include ease-transition(letter-spacing, color);
+
+        &:hover {
+            color: $dark-color;
+            letter-spacing: 1px;
+        }
+    }
+
+    // ---------- Grid-стрічка: 1 → 2 → 4 колонки ----------
+    &-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 18px;
+
+        @include respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @include respond-to(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+    }
+
+    &-item {
+        border-radius: $round;
+        overflow: hidden;
+        background: $surface-color;
+        box-shadow: $shadow-soft;
+        animation: riseIn .6s ease-out both;
+        @include ease-transition(transform, box-shadow);
+
+        &:nth-child(2) { animation-delay: .1s; }
+        &:nth-child(3) { animation-delay: .2s; }
+        &:nth-child(4) { animation-delay: .3s; }
+        &:nth-child(5) { animation-delay: .4s; }
+        &:nth-child(6) { animation-delay: .5s; }
+        &:nth-child(7) { animation-delay: .6s; }
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: $shadow-lift;
+
+            .feed-media img {
+                transform: scale(1.08);
+            }
+
+            .feed-label {
+                background: $primary-color;
+                color: $white;
+            }
+
+            .feed-heading {
+                color: $primary-color;
+            }
+        }
+
+        > a {
+            @include flex(column);
+            height: 100%;
+        }
+
+        // перша новина розтягується на дві колонки (з планшета)
+        &--lead {
+            grid-column: auto;
+
+            @include respond-to(tablet) {
+                grid-column: span 2;
+            }
+
+            .feed-media {
+                aspect-ratio: 16 / 10;
+                flex: none;
+                min-height: 0;
+
+                @include respond-to(tablet) {
+                    aspect-ratio: auto;
+                    flex: 1;
+                    min-height: 200px;
+                }
+            }
+
+            .feed-heading {
+                font-size: $fs-lead;
+
+                @include respond-to(tablet) {
+                    font-size: $fs-lead-title;
+                }
+            }
+        }
+    }
+
+    &-media {
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+    }
+
+    &-text {
+        @include flex(column, null, null, 10px);
+        flex-grow: 1;
+        padding: 18px 20px 20px;
+    }
+
+    &-label {
+        align-self: flex-start;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: rgba(15, 92, 110, .1);
+        color: $primary-color;
+        font-size: $fs-label;
+        font-weight: 700;
+        text-transform: uppercase;
+        @include ease-transition(background-color, color);
+    }
+
+    &-heading {
+        flex-grow: 1;
+        font-size: $fs-card-title;
+        line-height: 1.35;
+        @include ease-transition(color);
+    }
+
+    &-time {
+        color: $muted-color;
+        font-size: $fs-small;
+    }
+}
+
+// ============================== Футер ==============================
+.page-foot {
+    padding: 24px 5%;
+    background: $dark-color;
+    color: $white;
+    text-align: center;
+
+    a {
+        color: $secondary-color;
+        @include ease-transition(opacity);
+
+        &:hover {
+            opacity: .7;
+        }
+    }
+}
+
+// поважаємо системне налаштування «менше руху»
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
