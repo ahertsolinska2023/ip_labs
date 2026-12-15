@@ -3,64 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна 9 — змінні та консоль браузера</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Лабораторна робота №9 - Ініціалізація змінних. Робота з JavaScript в консолі браузера</title>
 </head>
 <body>
-    <header class="top">
-        <p class="top-tag">Лабораторна робота №9</p>
-        <h1 class="top-title">Ініціалізація змінних. Робота з JavaScript у консолі браузера</h1>
-        <p class="top-author">Виконала: студентка Герцолінська Ангеліна, група ТК-41</p>
+    <header>
+        <h1>Лабораторна робота №9</h1>
+        <p>Тема: Ініціалізація змінних. Робота з JavaScript в консолі браузера</p>
+        <p>Виконала: Герцолінська Ангеліна, група ТК-41</p>
     </header>
-
-    <main class="content">
-        <section class="card card-tip">
-            <h2 class="card-title">Як відкрити консоль</h2>
-            <ol class="steps">
-                <li>Відкрийте цю сторінку в браузері.</li>
-                <li>Натисніть <kbd>F12</kbd> (або <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd>).</li>
-                <li>Перейдіть на вкладку <strong>Console</strong>, оновіть сторінку й прочитайте вивід.</li>
-            </ol>
-            <p>Код завдань міститься у файлі <code>js/main.js</code>; результати записано в коментарях біля кожного <code>console.log</code>.</p>
-        </section>
-
-        <section class="card">
-            <h2 class="card-title">Завдання</h2>
-            <ol class="task-list">
-                <li><strong>Hoisting</strong> — поведінка var, let та const до рядка оголошення.</li>
-                <li><strong>Область видимості</strong> — що видно після блоку if у функції testScope().</li>
-                <li><strong>Приведення типів</strong> — додавання, віднімання та порівняння різнотипних значень.</li>
-                <li><strong>const і Object.freeze()</strong> — зміна вмісту об'єкта та заборона змін.</li>
-                <li><strong>checkType(value)</strong> — функція, що повертає тип значення через typeof.</li>
-            </ol>
-        </section>
-
-        <section class="card">
-            <h2 class="card-title">Коротко про var, let і const</h2>
-            <div class="table-wrap">
-                <table class="grid">
-                    <thead>
-                        <tr>
-                            <th>Ключове слово</th>
-                            <th>Область видимості</th>
-                            <th>Повторне оголошення</th>
-                            <th>Зміна значення</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><code>var</code></td><td>функціональна</td><td>так</td><td>так</td></tr>
-                        <tr><td><code>let</code></td><td>блокова</td><td>ні</td><td>так</td></tr>
-                        <tr><td><code>const</code></td><td>блокова</td><td>ні</td><td>ні (вміст об'єкта змінювати можна)</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+    <main>
+        <p>Відкрийте інструменти розробника (Developer Tools -> Console), щоб переглянути результати виконання скрипта.</p>
+        <p><a href="../index.html">Повернутися на головну сторінку</a></p>
     </main>
-
-    <footer class="bottom">
-        <p>&copy; 2026 Герцолінська Ангеліна, ТК-41 · Лабораторна робота № 9 · <a href="../index.html">На головну</a></p>
-    </footer>
-
     <script src="js/main.js"></script>
 </body>
 </html>
